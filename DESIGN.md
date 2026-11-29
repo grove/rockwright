@@ -44,7 +44,9 @@ Start with a small Python application, typed boundary records, one controller,
 SQLite for execution state and controller-owned immutable artifacts referenced
 by digest. Native macOS or Linux controllers and disposable Linux workers are
 the initial deployment targets. Prefer Pydantic AI for reasoning and Codex
-for coding/experiments; use DBOS only after the bounded comparative spike.
+for coding/experiments; start with the smallest qualifying SQLite controller.
+Consider DBOS only for a concrete residual durability or maintenance gap and
+a passing bounded comparison.
 Pin and qualify the selected versions and credential/budget controls.
 Reuse proven patterns from Rockforge, not its scheduler or database. Extract
 shared code only after both implementations establish a real need.
@@ -73,7 +75,7 @@ these records without conversational continuity.
 | Application and contracts | Python, uv lockfile, Pydantic models at untrusted boundaries; ordinary typed Python for domain logic |
 | Reasoning | Pydantic AI for bounded research, design, planning and independent assurance invocations; one pinned model configuration initially |
 | Coding and prototyping | Direct pinned noninteractive Codex adapter when a mission needs generated code; deterministic experiment and verification runners remain independent |
-| Execution durability | DBOS (open-source embedded Python runtime with local SQLite) is the preferred candidate, conditional on the comparative spike in the implementation plan; otherwise use the original small SQLite controller/journal |
+| Execution durability | Small SQLite controller/journal and OS supervision; DBOS only for a demonstrated residual gap and passing comparison |
 | State and knowledge | Host-local standard SQLite, relational revision/provenance records, content-addressed immutable artifacts, Git for versioned code/designs and reusable assets |
 | Workers and operations | Podman, Git, foreground CLI or OS supervisor, structured redacted logs; native macOS and Linux controllers with Linux workers |
 | Evaluation | pytest, focused fault injection and property-based tests (Hypothesis where useful); independent experiment oracles |
@@ -101,7 +103,9 @@ Normalize status and usage without making domain logic depend on Codex events.
 Add a second harness only when justified and independently qualified; ACP
 and MCP are deferred interoperability options, not initial dependencies.
 
-If selected, DBOS owns workflow/step checkpoints and delivery/recovery
+If the SQLite baseline meets the required guarantees with acceptable cost,
+keep it; no DBOS spike is required. If selected, DBOS owns workflow/step
+checkpoints and delivery/recovery
 mechanics, not research policy, question readiness, reservations, evidence
 validity or mission outcome. Keep one application-owned authoritative SQLite
 domain ledger; DBOS-managed tables (or a separate system database) are runtime
@@ -219,50 +223,25 @@ reopen affected downstream work. Research and design can proceed concurrently
 in later releases only when they do not depend on the same unresolved premise.
 Do not freeze architecture prematurely merely to make planning easier.
 
-Decompose research around decision-critical uncertainties, not source lists,
-technology names or an arbitrary sequence of research phases. Each proposed
-question identifies the decision or mandatory obligation it could change,
-what evidence could discriminate among alternatives, and a bounded stop rule.
-Justify each prerequisite by the observation, claim or decision the next unit
-needs and the uncertainty or invariant it resolves. Independent challenge
-checks for missing prerequisites, unnecessary sequencing and questions that
-split inseparable assumptions. Distinguish semantic dependencies from safety,
-access, shared experiment resources and other execution restrictions; removing
-a false dependency does not authorize concurrent dispatch. A serial controller
-can select another ready question while one awaits evidence. Eliminate or
-combine redundant investigations when supported, retaining mandatory evidence
-obligations and the reason for the plan change.
-
-Keep the bounded investigation loop inside each question; the revisioned
-question/claim/decision graph determines which work is useful and ready.
-Experiments and independent findings can change that graph: a refuted premise
-may eliminate an alternative, or a shared observation may resolve multiple
-questions. Apply changes through the existing controller and evidence records,
-with independent challenge for material consequences. Feedback creates new
-revisions, not circular readiness dependencies or another scheduler. Start with
-the existing single-worker scope; do not build a general graph engine.
+Decompose by decisions and uncertainties: name the discriminating evidence,
+justify prerequisites, and challenge missing or unnecessary dependencies.
+Apply safety/resource restrictions separately. Update question/claim/decision
+dependencies when evidence changes, remove redundant work, and keep all
+mandatory obligations. Review material changes independently. Independent ready
+questions can progress serially; no graph engine or additional worker is required.
 
 ### Logical roles
 
-| Role | Responsibility |
-| --- | --- |
-| Research director | Select high-value questions and keep the work tied to the mandate |
-| Researcher | Find and assess evidence, formulate hypotheses and counterexamples |
-| Requirements engineer | Clarify intent, formalize behavior and trace obligations |
-| Systems architect | Generate alternatives, interfaces, tradeoffs and decision proposals |
-| Experimental engineer | Specify and execute bounded feasibility experiments |
-| Design assurance | Independently challenge sources, methods, claims, coverage and conformance |
-| Strategic planner | Develop a dependency-aware roadmap, risk retirement and increments |
-| Qualification architect | Design independent oracles, negative controls and acceptance predicates |
-
-These are logical roles, not permanent agent identities. Start with one
-combined research/design/planning invocation type and a separate assurance
-invocation type; the controller runs experiments and validates evidence.
-Split proposal roles only when workload or measured failures justify it.
-An agent must not independently approve its own proposal or experiment
-interpretation. A fresh invocation is useful but does not eliminate
-same-model correlated errors. Use independent executable checks, diverse
-sources and held-out cases before adding more roles or providers.
+Start with two invocation types: a combined research/design/planning worker
+and separate design assurance. The former selects questions, clarifies intent,
+compares designs, proposes experiments and prepares the roadmap and oracles;
+the latter independently challenges evidence, assumptions, coverage and
+conformance. The controller runs experiments and validates evidence.
+Split responsibilities (research director, researcher, requirements, architect,
+experimental engineer, planner, qualification architect) only for a measured
+need, not because the names exist. Authors cannot assure their own work;
+use independent checks, diverse sources and held-out cases to address
+correlated errors.
 
 ## 4. Evidence and decisions
 
@@ -306,20 +285,12 @@ changes require rationale, history and a fresh evaluation against affected
 criteria. Do not silently change thresholds, discard contradictory data,
 or promote a claim by re-running until a pass occurs.
 
-Distinguish experiment validity from the direction of its result. Under the
-registered protocol and independent assessment, valid evidence may support or
-refute a hypothesis, or remain inconclusive. Refutation is useful research:
-retain it and reconsider the affected alternatives and dependent decisions;
-do not retry to obtain a favorable result. Inconclusive evidence may justify a
-better discriminating experiment within the remaining allowance, or a recorded
-uncertainty. Invalid experiments (for example, failed controls, wrong input or
-untrusted observations) do not qualify the hypothesis; retain their diagnostics
-and repair the method if justified. Missing inputs, infrastructure failure or
-exhausted resources remain explicit blockers or bounded recovery conditions,
-not scientific verdicts. Use the existing experiment, observation and finding
-records to convey these distinctions. The controller enforces registered
-validity/acceptance predicates and evidence identity; independent assurance
-assesses semantic interpretations, including the limits of negative results.
+A valid experiment can support or refute a hypothesis, or be inconclusive.
+Retain negative evidence and revise affected decisions; do not retry for a
+preferred outcome. Improve an inconclusive or invalid method only if useful
+within the allowance. Failed controls are not hypothesis evidence; missing
+inputs and execution failures are blockers/recovery conditions, not verdicts.
+Use existing records and independent assessment.
 
 Unresolved material contradictions block the dependent decision and package
 qualification.
@@ -345,18 +316,11 @@ contradicted or stale; dependent decisions, reviews and exports are invalidated.
 The final record contract must make stale results, unresolved effects and
 invalidated package admission mechanically rejectable.
 
-Return a material finding to the affected question, claim or decision rather
-than restarting the entire investigation. The correction brief, assembled from
-existing records, names the reviewed revision, failed obligation or contradicted
-assumption, evidence and verdict, bounded scope, prior remedies and remaining
-allowance. Preserve unaffected accepted work and historical observations; reuse
-current evidence only under its registered identity and applicability. Invalidate
-and re-evaluate all affected transitive dependencies, including reviews, roadmap
-and package readiness, even when they span several questions. A wider correction
-requires justified replanning under the existing mandate and allowance. Repeated
-failures warrant diagnosis of the hypothesis, method, question decomposition or
-external prerequisite, not more identical retries or an automatic conclusion
-that the objective is infeasible.
+Correct only affected questions/decisions using recorded findings and scope.
+Preserve unrelated evidence and history; invalidate all affected downstream
+claims, plans, reviews and exports. Revalidate applicability and identity.
+Wider work requires justified replanning within authority and allowance;
+diagnose repeated failures rather than retry blindly or infer infeasibility.
 
 Prioritize work that could change a decision, retire a major risk, or unblock
 a mandatory obligation. Set finite per-question budgets and an overall
@@ -393,17 +357,10 @@ the proposed mission. Qualify the proposed design for its stated context,
 not all imaginable contexts. Export a separately marked nonpassing package
 when useful, without claiming readiness.
 
-Match additional assurance to decision consequences: affected obligations and
-interfaces, downstream rework, reversibility, critical uncertainties, evidence
-strength and external effects. A low-impact delegated preference may need only
-the registered evidence and ordinary review; foundational decisions and
-hard-to-reverse choices warrant stronger independent challenge, counterexamples
-or discriminating experiments as appropriate to the claim. Unknown impact or
-weak evidence escalates assurance; model confidence is not a substitute.
-Do not waive mandatory evidence or independent package review for any class of
-decision, or infer new authority from favorable evidence. Decisions outside
-scope remain proposals for separately authorized consideration. Use the existing
-claim, decision and finding records; no new scoring engine is required.
+Scale additional assurance to impact, reversibility, external effects and
+evidence strength; challenge foundational or uncertain decisions more deeply
+than low-impact preferences. Never waive required evidence, independent
+review or authority limits. No new scoring engine.
 
 Evaluate actual design quality and downstream delivery, not document count,
 source count, number of agents or time spent researching. Compare against
@@ -421,31 +378,18 @@ maintenance, verification and opportunity cost; artifact accumulation and
 ordinary reuse alone are not compounding. Do not introduce a second research
 agenda that displaces the registered mission.
 
-Distinguish technical findings about the object of research from methodological
-findings about how to investigate, decompose or qualify future work. A diagnosed
-blind spot, effective discriminating experiment, or unnecessary investigation
-can yield a candidate methodological finding. Retain its evidence, conditions,
-proposed consequence for question selection or experimental method, applicability,
-limitations and invalidation trigger in existing claim and decision records.
-Independent assurance assesses material generalizations. At W5, assemble
-relevant supported findings into the research director's handoff and record
-whether subsequent plans apply them, find them inapplicable or justify an
-alternative. Stale, contradicted or unresolved findings cannot silently become
-rules. They cannot change product intent, mandatory evidence, or authority.
-Compare fresh cases with and without a retained finding under comparable
-conditions, including the cost of using and maintaining it. Improved research
-method transfer is not automatically evidence of compounding. Earlier gates
-retain useful evidence through their existing records; no separate learning
-service or early-gate prerequisite is introduced.
+Retain supported lessons about research methods, not just technical findings.
+At W5 feed relevant lessons (evidence, consequence, applicability and
+invalidation) into later question selection using existing records. Review
+material generalizations independently, record application or justified nonuse,
+and test transfer on fresh cases. Findings are revisable, not authority;
+earlier gates only retain evidence. Eliminate obsolete methods rather than
+accumulate rules.
 
-These refinements adapt the distinction between task correction and planning
-feedback in *Loops and Graphs: how to stop babysitting agents and only approve
-the last step (full course)* (owner-supplied article excerpt; original author
-and publication URL not provided; excerpt links to the companion
-[Agent Layers course](https://agent-layers.vercel.app/)). The excerpt is
-practitioner guidance, not qualification evidence. Research can succeed by
-refuting a hypothesis; dependency and authority rules remain independent of
-model judgment. The linked course itself was not evaluated for this refinement.
+Source: *Loops and Graphs: how to stop babysitting agents and only approve the
+last step (full course)* (supplied excerpt; original URL/author unknown;
+links to [Agent Layers](https://agent-layers.vercel.app/)). Practitioner
+guidance, not qualification evidence; the course itself was not evaluated.
 
 ## 7. Relationship to Rockforge
 
@@ -457,12 +401,8 @@ remains binding until an authorized revision is admitted. There is no
 automatic transfer of credentials, budgets, project state or deployment
 authority.
 
-Later authorized research may use evidence from successful as well as failed
-engineering delivery to challenge research methods and design assumptions.
-Keep this optional, revision-bound feedback within the existing file-based
-handoff and evidence boundary; it cannot revise the incumbent design or make
-either system depend on the other at runtime. See the handoff for scope and
-adoption rules.
+Later authorized research may learn from successful and failed delivery
+through the same optional revision-bound [handoff](docs/handoff.md#evidence-from-engineering-delivery).
 
 Eventually Rockwright could research and design improvements to itself and
 Rockforge, with Rockforge implementing qualified proposals. Neither a new

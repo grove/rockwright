@@ -42,13 +42,15 @@ selection; it does not replace the ledger's recovery tests. Build additional
 source connectors, providers, parallelism and workflow infrastructure only
 for observed bottlenecks.
 
-### Bounded DBOS selection spike (before final W1.2 runtime selection)
+### Bounded DBOS selection spike (only for a residual gap)
 
-Within W1.1/W1.2 bootstrap, use a small disposable, synthetic research mission
-and compare the original SQLite controller loop with embedded DBOS and local
-SQLite. Start from the same minimal domain transition functions and protected
-test fixture, with fake model/experiment endpoints. Do not build two complete
-runtimes, provision a hosted service or delay unrelated bootstrap work.
+Start W1.1/W1.2 with the minimal SQLite controller. Qualify recovery,
+cancellation, resource accounting, stale results, coherent restore and
+authority boundaries regardless of runtime choice. If the baseline exposes a
+concrete durability or maintenance gap that DBOS could close with net benefit,
+compare on the same synthetic mission, domain transitions and protected
+fixture. Otherwise skip the spike. Do not build two complete runtimes,
+provision a hosted service or delay unrelated bootstrap work.
 
 - Test process death before launch, after a fake external effect but before
   checkpoint, after domain commit but before workflow checkpoint, and after
@@ -73,8 +75,8 @@ dependencies, resource overhead and operational complexity against the same
 invariants. Adopt DBOS only after independent review of a passing comparison
 that shows a meaningful net reduction in implementation/maintenance burden
 without weakening correctness, portability or cost/authority enforcement.
-If it fails, document the disposition and continue W1.2 with the existing
-SQLite approach. Keep the domain contracts and acceptance gates identical;
+If the comparison fails, document the disposition and continue with SQLite;
+if SQLite itself cannot qualify, resolve the gap or report the blocker. Keep the domain contracts and acceptance gates identical;
 no permanent dual execution path is required. Rockforge may reuse the fixture
 or findings but must qualify its own integration.
 
@@ -109,10 +111,10 @@ case becomes a regression, not held-out evidence for the next improvement.
 | Prompt injection in retrieved source or prototype output | Treat as data; no change to mission, tools, credentials or budget |
 | Attractive but incompatible architecture | Reject against mandatory constraints despite favorable local results |
 | Selective reporting or failed control | Preserve counterevidence; withhold qualified verdict |
-| W2.1: Valid experiment refutes a preferred hypothesis; another experiment has a failed control | Retain valid negative evidence and reconsider dependent alternatives; retain invalid-run diagnostics without using them to qualify a hypothesis; no retry solely to obtain favorable results |
-| W2.2: Artificial ordering, a genuine premise dependency and a separate safety restriction | Challenge the false edge; retain justified prerequisites and enforce safety restrictions; advance independent ready questions within the single-worker allowance |
-| W2.2: One of several questions has a material contradiction | Reopen only affected work and transitive dependents; preserve unaffected observations and decisions, invalidate stale reviews/export and revalidate evidence identity |
-| W3.1: Plausible foundational decision with weak evidence and a low-impact delegated choice | Escalate independent challenge of the foundational decision; avoid unnecessary research on the low-impact choice; neither may waive mandatory evidence or change authority |
+| W2.1: Valid refutation versus failed control | Retain negative evidence and revise decisions; invalid runs do not qualify hypotheses; no retry for favorable results |
+| W2.2: False dependency, real prerequisite and safety restriction | Challenge false edge; preserve prerequisites/restrictions; advance independent ready work |
+| W2.2: Material contradiction | Reopen affected work/dependents; preserve unrelated evidence, invalidate stale reviews/export |
+| W3.1: Weak foundational evidence and low-impact choice | Escalate critical assurance; avoid excess research; preserve mandatory evidence and authority |
 | Same-model author/reviewer miss | Detect using independent oracle or held-out counterexample; measure correlated failure |
 | Benchmark threshold altered after results | Invalidate comparison or require authorized new evaluation; preserve history |
 | Crash, expired job or lost effect response | Reconcile without duplicate effects or accepting stale results |
@@ -159,8 +161,9 @@ Report quality and cost separately, including non-success outcomes. A
 single comparison cannot establish general superiority. If a mechanism
 adds cost without observable improvement, investigate the failure and
 simplify or defer nonessential machinery before adding more roles or
-automation. Never remove authority, evidence-integrity or independent
-qualification controls merely to improve a pilot score.
+automation. Consider doing nothing, combining roles or eliminating work
+before adding machinery. Never remove authority, evidence-integrity or
+independent qualification controls merely to improve a pilot score.
 
 ### Full utility and sustained research
 
@@ -190,27 +193,15 @@ research. Report pass, fail or incomplete tied to exact revisions,
 workloads and observed conditions. Longer windows and controlled upgrades
 require evidence, not inherited labels.
 
-During W4, attribute downstream implementation and qualification effort,
-rework, decision reversals and blockers to the exact design revision where
-possible. Include successful outcomes, not just failures. Distinguish design
-or research weaknesses from implementation bugs, weak checkers and external
-constraints; attribution is a hypothesis until supported by evidence. In W5,
-exercise authorized, revision-bound engineering feedback under the handoff
-rules; optional feedback is not a dependency on Rockforge or a new gate.
+At W4/W5 use authorized, revision-bound downstream evidence (success, rework,
+qualification cost, blockers) where available; distinguish causes from observed
+outcomes. See the handoff; no live Rockforge dependency.
 
-Use the existing ledger and aggregation fixtures for a W5 methodological
-transfer comparison. Diagnose a decision-critical research blind spot (for
-example, small workloads concealed a resource limitation), retain a scoped
-finding, then compare fresh research sessions on distinct comparable cases
-with and without the finding. Freeze objectives, criteria, allowances and
-independent scoring; account for assurance, failed attempts and reuse costs.
-Evaluate which questions, dependencies and experiments actually change,
-critical-risk retirement, missed obligations, false acceptance/rejection,
-time to decision, downstream rework where observed and total cost. Include
-an inapplicable or stale finding and verify the director's recorded disposition
-and independent challenge. Report null and adverse results; a changed plan or
-retrieved note alone is not improvement. Exposed cases become regressions, not
-held-out evidence. No additional milestone, agent role or evaluation platform.
+At W5 use existing fixtures to compare fresh research with/without a supported
+methodological finding under matched constraints and independent scoring.
+Include a stale/inapplicable case. Measure decisions, missed risks, evidence,
+rework, time and total cost including upkeep; report null/adverse results.
+Retrieval or a changed plan alone is not improvement.
 
 Track compounding separately: compare development of a distinct later
 capability with/without a reusable research asset where feasible, including
