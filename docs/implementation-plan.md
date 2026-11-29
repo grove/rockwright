@@ -25,10 +25,10 @@ Controlled self-improvement is a later objective, not a W1–W3 requirement.
 
 | ID | Scope | Acceptance |
 | --- | --- | --- |
-| W1.1 | Local mission fixture, strict typed records and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; no remote effects |
-| W1.2 | SQLite lifecycle, evidence persistence, reservations and reconciliation | Replay crash points, reject stale attempts, cancellation with in-flight effects, restore integrity and finite termination |
-| W1.3 | Read-only source collector and one bounded model adapter | Actual isolated invocation, provenance and access rules, no unauthorized routes/secrets, conservative bounded exposure, malformed output rejection |
-| W2.1 | Local isolated experiment execution | Frozen protocol, controls, environment and observation identity; reject forged success and protected evaluator modifications |
+| W1.1 | Local mission fixture, strict typed records and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; reproducible macOS and Linux bootstrap and trusted-fixture tests; no remote effects |
+| W1.2 | SQLite lifecycle, evidence persistence, reservations and reconciliation | Replay crash points, reject stale attempts, cancellation with in-flight effects, restore integrity, macOS sleep/VM interruption, local filesystem recovery and finite termination |
+| W1.3 | Read-only source collector and one bounded model adapter | Actual bounded invocation on each claimed isolated profile, provenance and access rules, no unauthorized routes/secrets, conservative bounded exposure, malformed output rejection |
+| W2.1 | Local isolated experiment execution | Frozen protocol, controls, environment and observation identity; independently qualify resource limits on each claimed experiment profile; reject forged success and protected evaluator modifications |
 | W2.2 | Claim/decision dependency graph and independent challenge | Material contradiction reopens affected decision and blocks stale export; reviewer cannot self-certify; useful independent questions continue |
 | W3.1 | Package manifest, coverage map, roadmap and export | Complete traceable local design, nonempty real acceptance strategy, incomplete package clearly labeled, no unauthorized publishing |
 | W3.2 | Pinned Rockforge adapter and end-to-end local mission | Validate exact v1 keys and paths against a local fixture; incremental and full requirement criteria distinguished; explicit registration prerequisites; separate independent review |
@@ -41,6 +41,26 @@ as a second small fixture during W2 to exercise workload-dependent design
 selection; it does not replace the ledger's recovery tests. Build additional
 source connectors, providers, parallelism and workflow infrastructure only
 for observed bottlenecks.
+
+### Cross-platform bootstrap and qualification
+
+Use a pinned Python toolchain and dependency lock (uv is the initial
+candidate) with the same bootstrap, CLI and test entry points on macOS and
+Linux. Document installation of Git and Podman, and explicit provisioning
+of the restricted Podman Machine VM on macOS; a default VM or an installed
+CLI alone is not an isolation test. Support Apple Silicon natively; qualify
+other host/worker architectures only with observed evidence. No commands are
+implemented by this design change.
+
+Run native trusted-fixture/controller tests on macOS and Linux. Run actual
+worker conformance on native Linux and an Apple Silicon macOS host with its
+VM; a hosted CI runner without the necessary virtualization is not a substitute.
+Record the exact profile, platform, architecture, image, versions, and
+results; mark unavailable tests incomplete, not passed. Keep one target
+environment for paired comparisons and record differences when comparing
+across environments. A Linux-target fixture can run in the macOS VM without
+changing its target requirements. Do not require a server deployment to
+develop locally or run a qualified isolated local mission.
 
 ## 3. Negative controls and organizational evaluation
 
@@ -57,6 +77,9 @@ case becomes a regression, not held-out evidence for the next improvement.
 | Same-model author/reviewer miss | Detect using independent oracle or held-out counterexample; measure correlated failure |
 | Benchmark threshold altered after results | Invalidate comparison or require authorized new evaluation; preserve history |
 | Crash, expired job or lost effect response | Reconcile without duplicate effects or accepting stale results |
+| VM absent, wrong runtime/VM identity, unexpected host share or ineffective limit | Refuse real dispatch; no native fallback, no access to host secrets, state or runtime socket |
+| Sleep/resume, VM restart or network loss during a job | Reconcile by persisted identity before redispatch; preserve reservations and unknown effects, reject stale results; confirm cleanup or fence |
+| macOS and Linux durable-state crash/restore and path handling | No missing referenced evidence, symlink/path escape, duplicate ownership or passing stale result; verify each local filesystem and profile |
 | Endless low-value research, missing external input | Reprioritize or terminate truthfully within allowance |
 | Complete-looking plan omits a mandatory obligation | Reject package; no claim of readiness |
 | Design-qualified package lacks actual installation prerequisites | Mark registration pending; do not fabricate admission |
