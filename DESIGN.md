@@ -34,7 +34,8 @@ approved for engineering. External approval is needed to establish a binding
 project design unless a separate standing grant specifies its decision
 authority and acceptance rules. Autonomy serves the research objective and
 must remain observable, interruptible and recoverable. No response to an
-optional checkpoint means continue authorized research, not approve a new mandate.
+optional checkpoint means continue authorized research, not approve a new
+mandate.
 
 Non-goals for the initial release: general scientific autonomy, arbitrary
 internet action, a workflow language, persistent agents conversing with one
@@ -207,9 +208,10 @@ Pin and test the selected versions and effective configuration before admission.
 3. Gather necessary primary evidence, counterexamples and limitations.
    Verify existing claims before reuse; unanswered questions remain uncertainty.
 4. Prefer the smallest experiment that can resolve a material uncertainty.
-   For empirical claims requiring experiments, register the hypothesis, controls,
-   measures, acceptance thresholds and stop conditions before execution. Run it in an isolated job; collect observations independent
-   of the researcher's interpretation.
+   For material empirical claims, register the testable hypothesis, experiment,
+   controls, measures, acceptance thresholds and stop conditions before execution.
+   Run it in an isolated job; collect observations independent of the researcher's
+   interpretation.
 5. Compare only plausible alternatives against fixed constraints and criteria.
    Prefer an adequate existing or simpler solution; retain reasons for rejection.
    Favor understandable boundaries and reversible choices over speculative
