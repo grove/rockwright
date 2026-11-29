@@ -33,11 +33,14 @@ Controlled self-improvement is a later objective, not a W1–W3 requirement.
 | W3.1 | Package manifest, coverage map, roadmap and export | Complete traceable local design, nonempty real acceptance strategy, incomplete package clearly labeled, no unauthorized publishing |
 | W3.2 | Pinned Rockforge adapter and end-to-end local mission | Validate exact v1 keys and paths against a local fixture; incremental and full requirement criteria distinguished; explicit registration prerequisites; separate independent review |
 
-Begin with [the example mission](../examples/mission.md). Use a fake worker for
-deterministic state and policy tests, not as proof of research reasoning.
-The first real invocation must run within the proven resource and access
-boundary. Build additional source connectors, providers, parallelism and
-workflow infrastructure only for observed bottlenecks.
+Begin with [the job ledger mission](../examples/mission.md). Use a fake
+worker for deterministic state and policy tests, not as proof of research
+reasoning. The first real invocation must run within the proven resource
+and access boundary. Use the [aggregation mission](../examples/aggregation-mission.md)
+as a second small fixture during W2 to exercise workload-dependent design
+selection; it does not replace the ledger's recovery tests. Build additional
+source connectors, providers, parallelism and workflow infrastructure only
+for observed bottlenecks.
 
 ## 3. Negative controls and organizational evaluation
 
@@ -61,6 +64,43 @@ case becomes a regression, not held-out evidence for the next improvement.
 | Conflicting design feedback or unauthorized revision | Preserve incumbent authority and continue unaffected work |
 
 ## 4. Demonstrate usefulness
+
+### Early comparative pilot (W1–W3)
+
+Collect an initial single-agent baseline once W1.3 has a real bounded
+adapter. Keep the same deterministic authority, resource and observation
+boundary for both approaches; the baseline does not need Rockwright's
+research lifecycle, dependency graph or assurance workflow. Reuse the
+small fixtures and local evaluation scripts rather than build an evaluation
+platform. This is a diagnostic pilot, not a new runtime gate or a substitute
+for W4.
+
+During W2, compare the baseline and the minimal research/experiment loop on
+a decision-critical question from the aggregation fixture. During W3, extend
+the comparison to the exported design package and independently assess
+whether an implementer has the binding decisions, evidence, limitations and
+acceptance criteria needed to start. A small downstream implementation
+trial is useful if it fits the authorized allowance; integrated engineering
+delivery remains W4.
+
+For each paired comparison, use the same mission, supplied inputs, approved
+tools, pinned model revision where possible, total resource allowance,
+and independent scoring. Charge assurance, failed attempts and all other
+approach-specific overhead to that approach. Do not share answers or
+protected evaluation data between runs. Preserve the candidate outputs,
+resource use, evaluator findings, blockers and reasons for stopping. Record
+any differences in setup or model configuration that could confound the
+result. Repeat on fresh instances if the result would justify a material
+architectural investment; exposed cases become regressions.
+
+Report quality and cost separately, including non-success outcomes. A
+single comparison cannot establish general superiority. If a mechanism
+adds cost without observable improvement, investigate the failure and
+simplify or defer nonessential machinery before adding more roles or
+automation. Never remove authority, evidence-integrity or independent
+qualification controls merely to improve a pilot score.
+
+### Full utility and sustained research
 
 Use a small reference project with independently checkable behavior and
 genuine design alternatives, then one real bounded project and a second
