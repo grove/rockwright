@@ -22,7 +22,9 @@ constraints, excluded outcomes, supplied facts, assumptions open to challenge,
 decision criteria, available inputs, permitted methods and tools, scope of
 delegated design choices, budget and termination limits. Missing or ambiguous
 intent is not delegated authority. Investigate it as a question and proceed on
-independent work; if necessary return alternatives or a blocker.
+independent work; if necessary return alternatives or a blocker. Use available
+evidence to challenge whether the objective addresses the intended use; do not
+confuse technical feasibility with user value or invent missing validation.
 
 The owner retains control of product intent, binding external obligations,
 overall resource limits, access, release and deployment authority. Rockwright
@@ -30,8 +32,9 @@ may select design alternatives and revise its own provisional requirements
 within explicitly granted scope. A recommended design is not automatically
 approved for engineering. External approval is needed to establish a binding
 project design unless a separate standing grant specifies its decision
-authority and acceptance rules. No response to an optional checkpoint means
-continue authorized research, not approve a new mandate.
+authority and acceptance rules. Autonomy serves the research objective and
+must remain observable, interruptible and recoverable. No response to an
+optional checkpoint means continue authorized research, not approve a new mandate.
 
 Non-goals for the initial release: general scientific autonomy, arbitrary
 internet action, a workflow language, persistent agents conversing with one
@@ -203,13 +206,14 @@ Pin and test the selected versions and effective configuration before admission.
    prioritize by impact, dependency, information gain, cost and risk.
 3. Gather necessary primary evidence, counterexamples and limitations.
    Verify existing claims before reuse; unanswered questions remain uncertainty.
-4. Form testable hypotheses; for material empirical claims register an
-   experiment, controls, measures, acceptance thresholds and stop conditions
-   before execution. Run it in an isolated job; collect observations independent
+4. Prefer the smallest experiment that can resolve a material uncertainty.
+   For empirical claims requiring experiments, register the hypothesis, controls,
+   measures, acceptance thresholds and stop conditions before execution. Run it in an isolated job; collect observations independent
    of the researcher's interpretation.
 5. Compare only plausible alternatives against fixed constraints and criteria.
    Prefer an adequate existing or simpler solution; retain reasons for rejection.
-   Do not develop a prototype or new design when existing evidence suffices.
+   Favor understandable boundaries and reversible choices over speculative
+   extensibility. Do not prototype or redesign when existing evidence suffices.
 6. Independently challenge the current design, requirement coverage, sources,
    experiments and plan. Resolve material findings with evidence or return
    to the affected question. No reviewer majority can waive missing evidence.
@@ -363,8 +367,10 @@ evidence strength; challenge foundational or uncertain decisions more deeply
 than low-impact preferences. Never waive required evidence, independent
 review or authority limits. No new scoring engine.
 
-Evaluate design quality and downstream delivery, not activity. Compare
-against a simpler baseline under matched objectives, allowances and independent
+Evaluate usefulness, design quality and downstream delivery, not activity.
+Challenge whether prior conclusions, checks and metrics reflect intended
+outcomes; report missing evidence of value. Compare against a simpler
+baseline under matched objectives, allowances and independent
 scoring. Measure omitted obligations, unnecessary work, false acceptance or
 abstention, decision reversals, cost and downstream rework; include failures.
 Use existing evaluation records, not a complexity score or new audit process.

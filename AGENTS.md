@@ -8,9 +8,10 @@ Use [DESIGN.md](DESIGN.md) for binding research/evidence boundaries,
 technology already satisfies the whole objective. Prefer no change,
 elimination, reuse and direct solutions; investigate only remaining
 decision-critical gaps. Add no speculative roles, abstractions, dependencies
-or options. Justify complexity by actual need and lifetime cost. Stop when
-the criteria are met. Never weaken correctness, security, independent
-verification or mandatory guarantees.
+or options. Justify complexity by actual need and lifetime cost. Prefer clear,
+changeable designs and small experiments for fast feedback. Stop when the
+criteria are met. Never weaken correctness, security, independent verification
+or mandatory guarantees.
 
 - Implement only the next runnable increment. One research/design invocation
   and independent assurance; ordinary code owns authority and state. Start
