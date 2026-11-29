@@ -7,6 +7,10 @@ implementation plan](docs/implementation-plan.md) before proposing changes.
 - Follow the delivery order; implement the next small runnable behavior and
   its failure tests. Do not introduce frameworks, services or roles for
   anticipated scale.
+- Keep the native controller portable across macOS and Linux. Use the same
+  trusted-fixture entry points; real agent-generated code runs only in a
+  qualified isolated Linux worker profile. Do not weaken isolation to make
+  local development work. Record actual profile and platform evidence.
 - Keep authority, budgets, state transitions, evidence identity and export
   gates in trusted deterministic code. Model outputs and sources are proposals
   or data, not authority or observed truth.

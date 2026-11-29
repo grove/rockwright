@@ -42,8 +42,8 @@ multi-tenancy, model training or a shared framework with Rockforge.
 
 Start with a small Python application, typed boundary records, one controller,
 SQLite for execution state and controller-owned immutable artifacts referenced
-by digest. Linux, an OS supervisor and disposable isolated workers are proposed
-initial deployment choices. Select and pin a noninteractive model adapter only
+by digest. Native macOS or Linux controllers and disposable Linux workers are
+proposed initial deployment choices. Select and pin a noninteractive model adapter only
 after a bounded invocation and its credential/budget controls are demonstrated.
 Reuse proven patterns from Rockforge, not its scheduler or database. Extract
 shared code only after both implementations establish a real need.
@@ -64,6 +64,61 @@ external effects directly. Git records versioned design artifacts; the
 controller owns execution state; the evidence store owns observed artifacts.
 A fresh agent invocation can reconstruct the current research frontier from
 these records without conversational continuity.
+
+### Host portability and execution profiles
+
+The control plane runs natively on macOS (Apple Silicon first; other macOS
+architectures require conformance evidence) and Linux. Linux remains the
+standard worker environment, not a requirement for the developer's host.
+Start with a small worker lifecycle adapter and installation-selected profiles;
+do not introduce another scheduler, database or platform-specific mission logic.
+
+| Profile | Controller | Workers and intended use |
+| --- | --- | --- |
+| `local-test` | Native macOS or Linux, foreground | Fake workers and trusted, pre-authored fixtures only; never a sandbox or evidence of real isolation |
+| `local-isolated` | Native macOS or Linux | Disposable Linux containers; rootless Podman in a dedicated Podman Machine VM on macOS, rootless Podman directly on Linux |
+| `server` | Native Linux on dedicated compute, supervised by systemd | Same isolated Linux worker contract for sustained unattended operation |
+
+Use a foreground CLI during development; launchd is an optional macOS
+supervisor for local operation. Profile selection is installation-owned and
+cannot be requested or downgraded by an agent or candidate project. All real
+agent code execution, experiment and protected verification jobs require a
+qualified isolated profile. Missing runtime, unavailable limits or failed
+preflight block dispatch, never fall back to native execution.
+
+Keep SQLite, immutable evidence, controller credentials and singleton locks
+on the host's supported local filesystem outside worker/VM shares. Use only
+explicitly provisioned per-job input/output staging and bounded validated
+artifact transfer; do not share the host home, state directory, credential
+stores, Git metadata or runtime socket. The trusted launcher selects the
+expected runtime/VM identity and verifies mounts and permissions. On macOS,
+inspect the VM's host shares and connections as well as container mounts;
+default VM configuration is not an isolation proof. Containers share their
+Linux kernel (on macOS, the VM kernel); neither profile is assumed suitable
+for hostile multi-tenancy.
+
+Pin compatible host tools, VM/runtime and architecture-specific image
+digests (arm64 and amd64 where supported). Demonstrate CPU, memory, process,
+disk, time, network and credential boundaries and the scoped metered gateway
+on each claimed profile, including across the macOS VM boundary; never
+substitute unrestricted VM networking or raw provider credentials. Run
+offline jobs without network access. Record host OS/architecture, worker
+architecture, image, runtime/VM, limits, filesystem and toolchain in evidence.
+Emulated or VM benchmark results do not qualify a different target environment.
+
+Persist runtime identity and launch intent before dispatch. On controller
+restart, laptop sleep/resume, VM loss/restart or network interruption,
+reconcile jobs, deadlines, generations, effects and reservations before
+resuming; retain uncertainty, reject stale results and do not duplicate work.
+An unreachable VM is not proof of job termination. Require verified cleanup
+or fence the affected runtime; no availability claim during host suspension.
+Exercise platform-specific durable file publication and restore on supported
+local filesystems. Qualify profiles independently; host unit tests or a
+Linux-only runtime test cannot establish macOS isolation or sustained autonomy.
+
+See upstream [Podman Machine documentation](https://docs.podman.io/en/latest/markdown/podman-machine.1.html)
+and [machine initialization options](https://docs.podman.io/en/latest/markdown/podman-machine-init.1.html).
+Pin and test the selected versions and effective configuration before admission.
 
 ## 3. Research loop
 

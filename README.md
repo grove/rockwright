@@ -48,7 +48,9 @@ irreconcilable mission may finish with an honest non-success outcome.
 The first useful release prepares one small software project from one
 registered objective, using one research/design worker at a time, isolated
 experiments, a durable evidence store, and a separate design review. It
-exports a local reviewable package. No autonomous production deployment,
+exports a local reviewable package. Run the controller natively on macOS or
+Linux, with disposable Linux workers (Podman Machine on macOS, rootless
+Podman on Linux). No autonomous production deployment,
 general agent platform, or dependency on a running Rockforge installation.
 
 The longer-term goal is sustained, useful research that compounds: reusable
