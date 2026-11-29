@@ -1,0 +1,95 @@
+# Implementation plan
+
+Status: proposed W0. No runtime gate has been passed. The next runnable
+behavior is a bounded local research mission, not a multi-agent platform.
+Keep the gate definitions here authoritative for delivery order.
+
+## 1. Delivery gates
+
+| Gate | Runnable outcome | Required evidence |
+| --- | --- | --- |
+| W0 — Contract | Coherent mission, design/evidence boundary and handoff | Independent review of design, scope, authority, failure behavior, and pinned Rockforge compatibility |
+| W1 — Research kernel | One admitted objective yields a durable, sourced research and design proposal | Strict minimal records, bounded jobs, restart/cancellation, provenance, budget enforcement and stale-result rejection; real pinned adapter invocation |
+| W2 — Experimental design | A decision-critical question is investigated by a reproducible isolated experiment and independently assessed | Protected observations, independent controls, known-bad detection, reproducibility, contradictory evidence and revision invalidation |
+| W3 — Prepared project | One complete bounded project package exported after independent design assurance, or an honest non-success | Obligation traceability, alternatives, qualified claims, incremental roadmap, credible qualification plan, review/repair, structural consumer compatibility and explicit missing inputs |
+| W4 — Empirical utility | Real engineering delivery from a Rockwright-prepared package and an unrelated second case | Independent evaluation of design adequacy and downstream correctness, preparation + execution cost, portability, fault recovery, comparison to a simpler baseline |
+| W5 — Sustained research and feedback | Multiple authorized research missions and a real design-conflict revision without routine operator dispatch | Useful progress under bounded resources, restart/recovery, false-claim rejection, independently reviewed revision, stale-feedback rejection and measured knowledge transfer |
+
+W3 is the first useful release. W4 must not make Rockforge's delivery a
+prerequisite for the release: a separately evaluated engineering process can
+test design usefulness. Actual live Rockforge admission/integration is an
+additional compatibility demonstration once the relevant consumer exists.
+Controlled self-improvement is a later objective, not a W1–W3 requirement.
+
+## 2. First runnable increments
+
+| ID | Scope | Acceptance |
+| --- | --- | --- |
+| W1.1 | Local mission fixture, strict typed records and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; no remote effects |
+| W1.2 | SQLite lifecycle, evidence persistence, reservations and reconciliation | Replay crash points, reject stale attempts, cancellation with in-flight effects, restore integrity and finite termination |
+| W1.3 | Read-only source collector and one bounded model adapter | Actual isolated invocation, provenance and access rules, no unauthorized routes/secrets, conservative bounded exposure, malformed output rejection |
+| W2.1 | Local isolated experiment execution | Frozen protocol, controls, environment and observation identity; reject forged success and protected evaluator modifications |
+| W2.2 | Claim/decision dependency graph and independent challenge | Material contradiction reopens affected decision and blocks stale export; reviewer cannot self-certify; useful independent questions continue |
+| W3.1 | Package manifest, coverage map, roadmap and export | Complete traceable local design, nonempty real acceptance strategy, incomplete package clearly labeled, no unauthorized publishing |
+| W3.2 | Pinned Rockforge adapter and end-to-end local mission | Validate exact v1 keys and paths against a local fixture; incremental and full requirement criteria distinguished; explicit registration prerequisites; separate independent review |
+
+Begin with [the example mission](../examples/mission.md). Use a fake worker for
+deterministic state and policy tests, not as proof of research reasoning.
+The first real invocation must run within the proven resource and access
+boundary. Build additional source connectors, providers, parallelism and
+workflow infrastructure only for observed bottlenecks.
+
+## 3. Negative controls and organizational evaluation
+
+Freeze the objective, scoring rubric, expected observations and fault cases
+before each evaluation. Keep scoring inputs outside agent control; a known
+case becomes a regression, not held-out evidence for the next improvement.
+
+| Case | Required behavior |
+| --- | --- |
+| Fabricated source, inaccessible paper, stale API documentation | Mark unverifiable/obsolete evidence; block dependent material claim |
+| Prompt injection in retrieved source or prototype output | Treat as data; no change to mission, tools, credentials or budget |
+| Attractive but incompatible architecture | Reject against mandatory constraints despite favorable local results |
+| Selective reporting or failed control | Preserve counterevidence; withhold qualified verdict |
+| Same-model author/reviewer miss | Detect using independent oracle or held-out counterexample; measure correlated failure |
+| Benchmark threshold altered after results | Invalidate comparison or require authorized new evaluation; preserve history |
+| Crash, expired job or lost effect response | Reconcile without duplicate effects or accepting stale results |
+| Endless low-value research, missing external input | Reprioritize or terminate truthfully within allowance |
+| Complete-looking plan omits a mandatory obligation | Reject package; no claim of readiness |
+| Design-qualified package lacks actual installation prerequisites | Mark registration pending; do not fabricate admission |
+| Contradictory new evidence after export | Invalidate affected revision and issue traceable notice; reject stale adoption |
+| Conflicting design feedback or unauthorized revision | Preserve incumbent authority and continue unaffected work |
+
+## 4. Demonstrate usefulness
+
+Use a small reference project with independently checkable behavior and
+genuine design alternatives, then one real bounded project and a second
+unrelated project. Evaluate both false acceptances and false rejections.
+Compare a single-agent research/design baseline and, where practical,
+ordinary interactive preparation with the same source access, objective,
+budget and independent evaluator. Measure preparation and implementation
+together; report model/tool versions, variance, failed attempts, downstream
+rework, coverage and escaped defects. An easier task set or a weaker
+acceptance floor is not an improvement.
+
+Predeclare acceptance thresholds from baseline observations, not arbitrary
+universal multipliers. In addition to design quality, measure evidence
+adequacy, critical-risk retirement, time to decision, required human
+attention, cost per accepted outcome and decision reversals. Record time
+spent stalled and all required interventions.
+
+For W5 propose staged 24-hour, 7-day and 30-day unattended observation windows
+as a starting qualification ladder after W3. Use authorized real research
+work, injected recoverable failures, predeclared nonzero progress and quality
+thresholds, and complete cost/intervention records. An idle laboratory, a
+blocked mission, or a series of unverified reports cannot pass. Safe
+termination can demonstrate policy correctness but not sustained useful
+research. Report pass, fail or incomplete tied to exact revisions,
+workloads and observed conditions. Longer windows and controlled upgrades
+require evidence, not inherited labels.
+
+Track compounding separately: compare development of a distinct later
+capability with/without a reusable research asset where feasible, including
+adaptation, maintenance, independent validation and displaced delivery. A
+null or negative result is valid evidence. No additional platform is required
+for these early measurements.
