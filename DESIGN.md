@@ -319,8 +319,10 @@ exhausted resources remain explicit blockers or bounded recovery conditions,
 not scientific verdicts. Use the existing experiment, observation and finding
 records to convey these distinctions. The controller enforces registered
 validity/acceptance predicates and evidence identity; independent assurance
-assesses semantic interpretations, including the limits of negative results. Unresolved material
-contradictions block the dependent decision and package qualification.
+assesses semantic interpretations, including the limits of negative results.
+
+Unresolved material contradictions block the dependent decision and package
+qualification.
 Independent assurance evaluates the original objective and evidence directly,
 not merely the author's summary. Semantic judgments remain fallible; the
 deterministic gate enforces identity, policy, required evidence, coverage and
@@ -401,7 +403,7 @@ weak evidence escalates assurance; model confidence is not a substitute.
 Do not waive mandatory evidence or independent package review for any class of
 decision, or infer new authority from favorable evidence. Decisions outside
 scope remain proposals for separately authorized consideration. Use the existing
-risk, claim, decision and assurance records; no new scoring engine is required.
+claim, decision and finding records; no new scoring engine is required.
 
 Evaluate actual design quality and downstream delivery, not document count,
 source count, number of agents or time spent researching. Compare against
