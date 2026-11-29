@@ -100,3 +100,29 @@ The first version implements file-based exchange with explicit operator
 admission. A later version may route authenticated proposals automatically
 under a standing grant with scoped resources and revision-bound admission.
 Neither system needs to wait for the other for its ordinary work.
+
+### Evidence from engineering delivery
+
+At W4/W5, later authorized evaluations and research may also consume optional
+feedback about successful or difficult delivery, not only binding-design
+conflicts. Use the existing file-based exchange and evidence records. A
+feedback record identifies the package/design and implementation revisions,
+affected obligations and decisions, observed outcome and measurement method,
+qualification/evidence references, workload and environment, limitations,
+resource and rework history where available, and proposed question for research.
+Distinguish observed outcomes from hypotheses about their causes. A fast merge
+or passing check alone is not evidence of design quality; include relevant
+qualification, missing observations and contradictory results. Successful
+delivery may suggest reusable methods or design choices; difficult delivery
+may expose avoidable coupling, an unrepresentative experiment, or expensive
+qualification. Implementation defects, missing services and weak checkers do
+not automatically imply a design problem.
+
+Only accept feedback within authorized source, retention and research bounds.
+Verify provenance and applicability, reject stale or conflicting conclusions
+as current authority, and preserve their historical evidence when permitted.
+Research may derive a scoped methodological finding or propose a design
+revision through the existing independently challenged and authorized path.
+Feedback alone never changes a binding requirement, grants resources, admits
+a project or activates a revision. No new required Rockforge TOML key, shared
+state, live integration, or automatic feedback requirement for W1–W3.
