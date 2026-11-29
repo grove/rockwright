@@ -7,9 +7,9 @@ authorizes no deployment, external publication, expenditure or new access.
 
 Develop a reusable, autonomous research and design laboratory that converts
 a bounded objective into a defensible, independently assessed design and
-implementation plan. It may instead establish that the objective is infeasible
-within constraints or that a decision-critical question cannot be resolved with
-available evidence.
+implementation plan, or establish with evidence that an existing solution
+already meets the objective. Infeasibility or unresolved critical uncertainty
+are honest outcomes, not reasons to manufacture work.
 
 Start with software engineering research. The design output is useful with or
 without Rockforge. Research can include reading sources, requirements discovery,
@@ -198,24 +198,25 @@ Pin and test the selected versions and effective configuration before admission.
 
 1. Register the objective, decision rules, evidence requirements and operating
    envelope; reject contradictory authority or missing mandatory inputs.
-2. Decompose the objective into questions and requirements; prioritize
-   uncertainties by decision impact, dependency, expected information gain,
-   cost and risk. Identify alternatives before committing to a design.
-3. Gather and critically assess primary sources, relevant existing designs,
-   counterexamples and limitations. Record unanswered questions rather than
-   turning lack of evidence into confidence.
+2. Check the incumbent and existing alternatives against the full objective.
+   Investigate only unsatisfied obligations and decision-critical uncertainties;
+   prioritize by impact, dependency, information gain, cost and risk.
+3. Gather necessary primary evidence, counterexamples and limitations.
+   Verify existing claims before reuse; unanswered questions remain uncertainty.
 4. Form testable hypotheses; for material empirical claims register an
    experiment, controls, measures, acceptance thresholds and stop conditions
    before execution. Run it in an isolated job; collect observations independent
    of the researcher's interpretation.
-5. Develop competing designs and evaluate tradeoffs against fixed mandatory
-   constraints and decision criteria. Include a simpler or no-build alternative
-   where meaningful; preserve rejected alternatives and why they lost.
+5. Compare only plausible alternatives against fixed constraints and criteria.
+   Prefer an adequate existing or simpler solution; retain reasons for rejection.
+   Do not develop a prototype or new design when existing evidence suffices.
 6. Independently challenge the current design, requirement coverage, sources,
    experiments and plan. Resolve material findings with evidence or return
    to the affected question. No reviewer majority can waive missing evidence.
-7. Produce a coherent versioned design package or a truthful non-success
-   report. Reconcile in-flight effects before declaring a terminal outcome.
+7. Produce the required versioned package or a truthful non-success report.
+   A no-build recommendation is valid when the mandate permits it and all
+   required evidence and independent review pass; no dummy engineering project.
+   Reconcile in-flight effects before declaring a terminal outcome.
 
 This is iterative, not a waterfall. A result can invalidate a decision and
 reopen affected downstream work. Research and design can proceed concurrently
@@ -236,17 +237,17 @@ and separate design assurance. The former selects questions, clarifies intent,
 compares designs, proposes experiments and prepares the roadmap and oracles;
 the latter independently challenges evidence, assumptions, coverage and
 conformance. The controller runs experiments and validates evidence.
-Split responsibilities (research director, researcher, requirements, architect,
-experimental engineer, planner, qualification architect) only for a measured
-need, not because the names exist. Authors cannot assure their own work;
+Split responsibilities only for a measured need. Authors cannot assure their own work;
 use independent checks, diverse sources and held-out cases to address
 correlated errors.
 
 ## 4. Evidence and decisions
 
-Keep records small and versioned. Initial record types are logical contracts,
-not a public schema or a new workflow DSL. Freeze exact types and transitions
-in W1 against the first fixture.
+Keep records small and versioned. The table describes required information,
+not a database table count, public schema or workflow DSL. W1 defines only the
+mission, question, source, claim and execution records needed for its fixture;
+add experiment/decision dependencies and assurance in W2, package/export in W3.
+Do not prebuild later records or generalized adapters.
 
 | Record | Minimum content |
 | --- | --- |
@@ -302,8 +303,11 @@ verdicts, not the truth of arbitrary prose.
 
 Initial research missions are finite. Suggested mission outcomes:
 `prepared`, `infeasible`, `blocked`, `budget_exhausted`, `cancelled`.
-Prepared means a package meets the registered design-qualification
-criteria, not that the product exists or the owner has approved it.
+Prepared means the registered deliverable meets its design-qualification
+criteria, not that the product exists or the owner has approved it. A
+recommendation to retain/reuse an existing solution may qualify only when the
+mission allows a decision-only deliverable; it is not product qualification
+or a substitute for W3's actual prepared-project demonstration.
 Infeasible requires affirmative evidence within the stated assumptions;
 failure to find a solution is blocked or budget exhausted, not a proof.
 
@@ -321,14 +325,12 @@ claims, plans, reviews and exports. Revalidate applicability and identity.
 Wider work requires justified replanning within authority and allowance;
 diagnose repeated failures rather than retry blindly or infer infeasibility.
 
-Prioritize work that could change a decision, retire a major risk, or unblock
-a mandatory obligation. Set finite per-question budgets and an overall
-allowance with protected verification and cleanup reserves. A research
-director can propose a different approach, but not widen authority.
-Stop a research branch when further evidence is unlikely to affect the
-decision under the registered threshold, when bounds are reached, or when a
-higher-value unresolved question takes priority. No endless literature survey,
-prototype polishing, or agent debate. Record why investigation stopped.
+Investigate only questions that could change a decision, retire a risk or
+unblock an obligation. Keep finite question budgets, the mission allowance
+and protected reserves. A director can change approach, not authority.
+Stop when evidence is sufficient,
+a bound is reached or a higher-value question takes priority; record the reason.
+No endless surveys, prototype polishing or agent debate.
 
 Persist intent before external effects. Reserve conservative exposure across
 model, experiment, retrieval, storage and cleanup services; reconcile
@@ -361,12 +363,11 @@ evidence strength; challenge foundational or uncertain decisions more deeply
 than low-impact preferences. Never waive required evidence, independent
 review or authority limits. No new scoring engine.
 
-Evaluate actual design quality and downstream delivery, not document count,
-source count, number of agents or time spent researching. Compare against
-a simpler baseline under comparable objectives, allowances and independent
-scoring. Track unsupported claims, missed obligations, critical design
-reversals, false acceptance/rejection, preparation time/cost, downstream
-rework and cost per qualified outcome including unsuccessful research.
+Evaluate design quality and downstream delivery, not activity. Compare
+against a simpler baseline under matched objectives, allowances and independent
+scoring. Measure omitted obligations, unnecessary work, false acceptance or
+abstention, decision reversals, cost and downstream rework; include failures.
+Use existing evaluation records, not a complexity score or new audit process.
 
 Retain verified facts, reproducible negative results, experiment fixtures,
 decision rationale and independent evaluation methods with provenance,

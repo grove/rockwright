@@ -10,7 +10,9 @@ when it changes. Do not create a competing project schema in Rockforge.
 
 Rockwright produces a versioned candidate bundle for the target project.
 Existing project files may satisfy these roles; preserve their authoritative
-locations rather than copying the same requirements into multiple roadmaps.
+locations instead of duplicating them. Include only work justified by unmet
+obligations. A permitted, independently supported no-build recommendation
+needs no dummy engineering task, configuration or admission.
 
 | Artifact | Required content |
 | --- | --- |

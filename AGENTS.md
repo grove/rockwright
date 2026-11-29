@@ -1,42 +1,27 @@
 # Rockwright contributor guidance
 
-Rockwright is a research/design laboratory, not a general agent platform.
-Read [DESIGN.md](DESIGN.md), [the handoff](docs/handoff.md) and [the
-implementation plan](docs/implementation-plan.md) before proposing changes.
+Use [DESIGN.md](DESIGN.md) for binding research/evidence boundaries,
+[the handoff](docs/handoff.md) for export, and
+[the implementation plan](docs/implementation-plan.md) for delivery order.
 
-**Simplicity is a design constraint.** Eliminate unnecessary work first, then
-simplify, reuse, and use direct code before adding agent orchestration. Prefer
-the smallest solution that satisfies the current requirements. Add complexity
-only for a concrete obligation or demonstrated limitation; compare against
-no change and count lifetime implementation, verification, operation and upkeep.
-Remove obsolete code, rules and abstractions within authority. Never weaken
-correctness, security, independent verification or mandatory guarantees.
+**Build only what is needed.** Check whether existing behavior, evidence or
+technology already satisfies the whole objective. Prefer no change,
+elimination, reuse and direct solutions; investigate only remaining
+decision-critical gaps. Add no speculative roles, abstractions, dependencies
+or options. Justify complexity by actual need and lifetime cost. Stop when
+the criteria are met. Never weaken correctness, security, independent
+verification or mandatory guarantees.
 
-- Follow the delivery order; implement the next small runnable behavior and
-  its failure tests. Do not introduce frameworks, services or roles for
-  anticipated scale.
-- Use Python, uv, Pydantic, Pydantic AI for reasoning and Codex for generated
-  prototypes. Start with standard SQLite and local artifacts. Consider DBOS only
-  for a demonstrated durability or maintenance gap and a passing comparison.
-  Do not add deferred frameworks, a shared runtime package or a second
-  scheduler. Keep adapters narrow and independently qualify real effects.
-- Keep the native controller portable across macOS and Linux. Use the same
-  trusted-fixture entry points; real agent-generated code runs only in a
-  qualified isolated Linux worker profile. Do not weaken isolation to make
-  local development work. Record actual profile and platform evidence.
-- Keep authority, budgets, state transitions, evidence identity and export
-  gates in trusted deterministic code. Model outputs and sources are proposals
-  or data, not authority or observed truth.
-- Preserve original objectives, contrary evidence, reproducibility and
-  revision history. Never certify a design based on an agent's assertion or
-  make a failing check pass by altering the acceptance standard.
-- Keep prototypes and fetched code isolated. No credentials in Git, no
-  uncontrolled egress, no unauthorized publication, target-repository writes,
-  deployment or resource expansion.
-- Keep Rockforge compatibility in a narrow export adapter pinned to a consumer
-  contract revision; do not make the projects require one another at runtime.
-- Report what was actually executed and what remains unverified. Design review,
-  mock tests, design qualification, registration and product qualification
-  are distinct. No gate is passed by writing its documentation.
-- Submit focused PRs, retain the existing Apache 2.0 license, and seek
-  independent review of changes to binding contracts.
+- Implement only the next runnable increment. One research/design invocation
+  and independent assurance; ordinary code owns authority and state. Start
+  with SQLite; DBOS only for a demonstrated gap and passing comparison.
+- Enforce pinned profiles, budget, isolation and evidence rules. Use native
+  macOS/Linux controllers and qualified disposable Linux workers. Do not
+  expose installation credentials, execute untrusted code in the controller
+  or grant agents direct authority over effects.
+- Preserve provenance, contrary evidence, constraints and revision history.
+  No self-approval, fabricated evidence or moving acceptance thresholds.
+- Keep Rockforge compatibility in the pinned export adapter. No shared runtime,
+  automatic admission, unauthorized publication or target-repository writes.
+- Submit focused PRs; preserve Apache 2.0 and seek independent review of
+  binding contract changes. Report actual results and unverified limitations.
