@@ -49,8 +49,9 @@ cancellation, resource accounting, stale results, coherent restore and
 authority boundaries regardless of runtime choice. If the baseline exposes a
 concrete durability or maintenance gap that DBOS could close with net benefit,
 compare on the same synthetic mission, domain transitions and protected
-fixture. Otherwise skip the spike. Do not build two complete runtimes,
-provision a hosted service or delay unrelated bootstrap work.
+fixture. Otherwise skip the spike, not the applicable W1.2 failure tests below.
+Do not build two complete runtimes, provision a hosted service or delay
+unrelated bootstrap work.
 
 - Test process death before launch, after a fake external effect but before
   checkpoint, after domain commit but before workflow checkpoint, and after
@@ -76,8 +77,9 @@ invariants. Adopt DBOS only after independent review of a passing comparison
 that shows a meaningful net reduction in implementation/maintenance burden
 without weakening correctness, portability or cost/authority enforcement.
 If the comparison fails, document the disposition and continue with SQLite;
-if SQLite itself cannot qualify, resolve the gap or report the blocker. Keep the domain contracts and acceptance gates identical;
-no permanent dual execution path is required. Rockforge may reuse the fixture
+if SQLite itself cannot qualify, resolve the gap or report the blocker. Keep
+the domain contracts and acceptance gates identical; no permanent dual
+execution path is required. Rockforge may reuse the fixture
 or findings but must qualify its own integration.
 
 ### Cross-platform bootstrap and qualification

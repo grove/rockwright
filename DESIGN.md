@@ -105,8 +105,8 @@ and MCP are deferred interoperability options, not initial dependencies.
 
 If the SQLite baseline meets the required guarantees with acceptable cost,
 keep it; no DBOS spike is required. If selected, DBOS owns workflow/step
-checkpoints and delivery/recovery
-mechanics, not research policy, question readiness, reservations, evidence
+checkpoints and delivery/recovery mechanics, not research policy, question
+readiness, reservations, evidence
 validity or mission outcome. Keep one application-owned authoritative SQLite
 domain ledger; DBOS-managed tables (or a separate system database) are runtime
 checkpoints, not a second task ledger. Use deterministic workflow control,
@@ -117,9 +117,8 @@ replay, result acceptance and cancellation rechecks current generation, grant
 and reservation; a cached step result is not current acceptance authority.
 Back up and restore both logical stores and referenced artifacts coherently;
 fence dispatch and reconcile after restoration. No hosted DBOS service,
-PostgreSQL or distributed deployment is an initial requirement. If local
-SQLite or the integration cannot meet the guarantees, select the simpler
-fallback rather than silently widening the deployment or weakening policy.
+PostgreSQL or distributed deployment is an initial requirement. If DBOS cannot qualify, retain a qualifying SQLite baseline. If neither
+qualifies, resolve the gap or report a blocker without weakening policy.
 
 Pydantic AI documents a native DBOS integration for model/MCP calls. Evaluate
 it only with the selected pinned versions (prefer the documented
@@ -226,9 +225,9 @@ Do not freeze architecture prematurely merely to make planning easier.
 Decompose by decisions and uncertainties: name the discriminating evidence,
 justify prerequisites, and challenge missing or unnecessary dependencies.
 Apply safety/resource restrictions separately. Update question/claim/decision
-dependencies when evidence changes, remove redundant work, and keep all
-mandatory obligations. Review material changes independently. Independent ready
-questions can progress serially; no graph engine or additional worker is required.
+dependencies on new revisions, not circular readiness edges; remove redundant
+work and keep mandatory obligations. Review material changes independently.
+Independent ready questions can progress serially without a graph engine.
 
 ### Logical roles
 

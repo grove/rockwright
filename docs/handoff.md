@@ -104,9 +104,11 @@ Neither system needs to wait for the other for its ordinary work.
 ### Evidence from engineering delivery
 
 At W4/W5 use the same authorized, revision-bound exchange for optional feedback
-on success, rework, qualification effort and blockers. Retain the observed
-outcome, evidence/measurement context, cost and limitations, and distinguish
-facts from proposed causes. Research lessons or revision proposals follow the
+on success, rework, qualification effort and blockers. Retain the design and
+implementation revisions, affected decisions, evidence/measurement context,
+cost and limitations. Check provenance, applicability and retention authority;
+distinguish observed outcomes from proposed causes. Research lessons or
+revision proposals follow the
 existing independent challenge and adoption rules. Feedback never grants
 authority, revises a binding design or establishes admission. No new required
 contract fields, shared runtime or prerequisite for W1–W3.
