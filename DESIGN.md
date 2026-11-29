@@ -43,8 +43,9 @@ multi-tenancy, model training or a shared framework with Rockforge.
 Start with a small Python application, typed boundary records, one controller,
 SQLite for execution state and controller-owned immutable artifacts referenced
 by digest. Native macOS or Linux controllers and disposable Linux workers are
-proposed initial deployment choices. Select and pin a noninteractive model adapter only
-after a bounded invocation and its credential/budget controls are demonstrated.
+the initial deployment targets. Prefer Pydantic AI for reasoning and Codex
+for coding/experiments; use DBOS only after the bounded comparative spike.
+Pin and qualify the selected versions and credential/budget controls.
 Reuse proven patterns from Rockforge, not its scheduler or database. Extract
 shared code only after both implementations establish a real need.
 
@@ -64,6 +65,76 @@ external effects directly. Git records versioned design artifacts; the
 controller owns execution state; the evidence store owns observed artifacts.
 A fresh agent invocation can reconstruct the current research frontier from
 these records without conversational continuity.
+
+### Technology choices
+
+| Layer | Initial choice |
+| --- | --- |
+| Application and contracts | Python, uv lockfile, Pydantic models at untrusted boundaries; ordinary typed Python for domain logic |
+| Reasoning | Pydantic AI for bounded research, design, planning and independent assurance invocations; one pinned model configuration initially |
+| Coding and prototyping | Direct pinned noninteractive Codex adapter when a mission needs generated code; deterministic experiment and verification runners remain independent |
+| Execution durability | DBOS (open-source embedded Python runtime with local SQLite) is the preferred candidate, conditional on the comparative spike in the implementation plan; otherwise use the original small SQLite controller/journal |
+| State and knowledge | Host-local standard SQLite, relational revision/provenance records, content-addressed immutable artifacts, Git for versioned code/designs and reusable assets |
+| Workers and operations | Podman, Git, foreground CLI or OS supervisor, structured redacted logs; native macOS and Linux controllers with Linux workers |
+| Evaluation | pytest, focused fault injection and property-based tests (Hypothesis where useful); independent experiment oracles |
+
+Keep the projects in separate repositories, with independent installation,
+state, authority, dependency pins and release lifecycles. Use the existing
+version-pinned project handoff; do not add a shared package, common scheduler,
+live cross-system database or runtime dependency. Reuse implementation patterns
+and conformance fixtures when useful, not speculative infrastructure.
+
+Pydantic AI is a reasoning adapter, not an owner of the research mission.
+Typed agent tools may query approved knowledge and return proposed work;
+actual experiment launch, acquisition, cost reservation and evidence acceptance
+remain controller-mediated. Model output validation does not establish truth.
+Pin provider/model, approved tools, per-invocation allowance and transport;
+controller-owned metering and the existing resource/egress boundary apply to
+every model call, including review and tool retries. Use the existing worker
+boundary for any generated code. The Pydantic AI adapter cannot read arbitrary
+host files, execute untrusted tools in the controller, or authorize its own
+proposals.
+
+Keep the execution-harness boundary small: start a bounded job with a stable
+identity, observe, cancel, collect structured outputs and artifact references.
+Normalize status and usage without making domain logic depend on Codex events.
+Add a second harness only when justified and independently qualified; ACP
+and MCP are deferred interoperability options, not initial dependencies.
+
+If selected, DBOS owns workflow/step checkpoints and delivery/recovery
+mechanics, not research policy, question readiness, reservations, evidence
+validity or mission outcome. Keep one application-owned authoritative SQLite
+domain ledger; DBOS-managed tables (or a separate system database) are runtime
+checkpoints, not a second task ledger. Use deterministic workflow control,
+stable identities and replay-safe steps; persist domain intent before external
+effects and reconcile unknown outcomes before retrying. A model request or
+experiment may have executed before its checkpoint was saved. Every dispatch,
+replay, result acceptance and cancellation rechecks current generation, grant
+and reservation; a cached step result is not current acceptance authority.
+Back up and restore both logical stores and referenced artifacts coherently;
+fence dispatch and reconcile after restoration. No hosted DBOS service,
+PostgreSQL or distributed deployment is an initial requirement. If local
+SQLite or the integration cannot meet the guarantees, select the simpler
+fallback rather than silently widening the deployment or weakening policy.
+
+Pydantic AI documents a native DBOS integration for model/MCP calls. Evaluate
+it only with the selected pinned versions (prefer the documented
+`DBOSDurability` capability inside an explicit DBOS workflow where available);
+custom tool I/O still needs explicit durable/reconciliation boundaries. Do not
+require nested durable agent sessions when a bounded invocation suffices.
+
+Defer Microsoft Agent Framework, Temporal, Durable Task, ACP, MCP, Dolt and
+DoltLite, PostgreSQL, vector search, dashboards and OpenTelemetry until an
+observed problem justifies them. Preserve explicit knowledge revisions,
+counterevidence and dependency invalidation in SQLite; a new knowledge backend
+may not weaken those contracts.
+
+Primary references: [DBOS Python programming guide](https://docs.dbos.dev/python/programming-guide),
+[DBOS workflow recovery](https://docs.dbos.dev/production/workflow-recovery),
+[Pydantic AI agents](https://pydantic.dev/docs/ai/core-concepts/agent/),
+[Pydantic AI durable execution with DBOS](https://pydantic.dev/docs/ai/capabilities/durable_execution/dbos/),
+and [Codex noninteractive mode](https://developers.openai.com/codex/noninteractive).
+These describe integration surfaces, not tested Rockwright guarantees.
 
 ### Host portability and execution profiles
 
