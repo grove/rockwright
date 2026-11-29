@@ -326,8 +326,9 @@ Wider work requires justified replanning within authority and allowance;
 diagnose repeated failures rather than retry blindly or infer infeasibility.
 
 Investigate only questions that could change a decision, retire a risk or
-unblock an obligation. Use the existing allowance and protected reserves;
-a director can change approach, not authority. Stop when evidence is sufficient,
+unblock an obligation. Keep finite question budgets, the mission allowance
+and protected reserves. A director can change approach, not authority.
+Stop when evidence is sufficient,
 a bound is reached or a higher-value question takes priority; record the reason.
 No endless surveys, prototype polishing or agent debate.
 
