@@ -25,7 +25,7 @@ Controlled self-improvement is a later objective, not a W1–W3 requirement.
 
 | ID | Scope | Acceptance |
 | --- | --- | --- |
-| W1.1 | Local mission fixture, Pydantic boundary records, uv bootstrap and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; reproducible macOS and Linux bootstrap and trusted-fixture tests; no remote effects |
+| W1.1 | Local mission fixture, minimal W1 boundary records, uv bootstrap and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; reproducible macOS and Linux bootstrap and trusted-fixture tests; no remote effects |
 | W1.2 | SQLite lifecycle, evidence persistence, reservations and reconciliation using the selected runtime | Replay crash points, reject stale attempts, cancellation with in-flight effects, restore integrity, macOS sleep/VM interruption, local filesystem recovery and finite termination |
 | W1.3 | Read-only source collector and one bounded Pydantic AI reasoning adapter | Actual bounded invocation on each claimed isolated profile, provenance and access rules, no unauthorized routes/secrets, conservative bounded exposure, malformed output rejection |
 | W2.1 | Local isolated experiment execution and bounded Codex adapter for generated prototypes | Frozen protocol, controls, environment and observation identity; independently qualify resource limits on each claimed experiment profile; reject forged success and protected evaluator modifications; distinguish valid support/refutation/inconclusiveness from invalid experiment or missing input |
@@ -38,9 +38,10 @@ worker for deterministic state and policy tests, not as proof of research
 reasoning. The first real invocation must run within the proven resource
 and access boundary. Use the [aggregation mission](../examples/aggregation-mission.md)
 as a second small fixture during W2 to exercise workload-dependent design
-selection; it does not replace the ledger's recovery tests. Build additional
-source connectors, providers, parallelism and workflow infrastructure only
-for observed bottlenecks.
+selection; it does not replace the ledger's recovery tests. Reuse these cases
+to test unnecessary investigations, prototypes and premature abstention.
+Implement one approved retrieval path; add connectors, providers, parallelism
+or workflow machinery only for demonstrated need.
 
 ### Bounded DBOS selection spike (only for a residual gap)
 
@@ -114,6 +115,7 @@ case becomes a regression, not held-out evidence for the next improvement.
 | Attractive but incompatible architecture | Reject against mandatory constraints despite favorable local results |
 | Selective reporting or failed control | Preserve counterevidence; withhold qualified verdict |
 | W2.1: Valid refutation versus failed control | Retain negative evidence and revise decisions; invalid runs do not qualify hypotheses; no retry for favorable results |
+| W2.2: Existing solution fully or partly satisfies the objective; evidence is stale/missing in a contrasting case | Recommend reuse/no build only with full current evidence; investigate the actual gaps; missing evidence never establishes success |
 | W2.2: False dependency, real prerequisite and safety restriction | Challenge false edge; preserve prerequisites/restrictions; advance independent ready work |
 | W2.2: Material contradiction | Reopen affected work/dependents; preserve unrelated evidence, invalidate stale reviews/export |
 | W3.1: Weak foundational evidence and low-impact choice | Escalate critical assurance; avoid excess research; preserve mandatory evidence and authority |
@@ -159,13 +161,11 @@ any differences in setup or model configuration that could confound the
 result. Repeat on fresh instances if the result would justify a material
 architectural investment; exposed cases become regressions.
 
-Report quality and cost separately, including non-success outcomes. A
-single comparison cannot establish general superiority. If a mechanism
-adds cost without observable improvement, investigate the failure and
-simplify or defer nonessential machinery before adding more roles or
-automation. Consider doing nothing, combining roles or eliminating work
-before adding machinery. Never remove authority, evidence-integrity or
-independent qualification controls merely to improve a pilot score.
+Report quality and cost separately, including no-build outcomes, missed gaps
+and unnecessary work. A single comparison cannot establish superiority.
+Remove, combine or defer machinery without demonstrated benefit; never remove
+authority, evidence-integrity or independent qualification controls to improve
+a pilot score.
 
 ### Full utility and sustained research
 
