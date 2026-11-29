@@ -53,6 +53,13 @@ Linux, with disposable Linux workers (Podman Machine on macOS, rootless
 Podman on Linux). No autonomous production deployment,
 general agent platform, or dependency on a running Rockforge installation.
 
+The preferred stack is Python, uv, Pydantic, Pydantic AI for reasoning, Codex
+for coding and prototypes, SQLite, Git and Podman. DBOS is the preferred
+embedded durable-execution candidate, subject to a comparative qualification
+spike; the simple SQLite controller remains the fallback. Rockwright and
+Rockforge remain separate repositories with independent runtimes. See the
+[technology choices](DESIGN.md#technology-choices).
+
 The longer-term goal is sustained, useful research that compounds: reusable
 experimental methods, verified knowledge and design capabilities should
 measurably improve the development of subsequent capabilities. A later

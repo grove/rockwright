@@ -25,10 +25,10 @@ Controlled self-improvement is a later objective, not a W1–W3 requirement.
 
 | ID | Scope | Acceptance |
 | --- | --- | --- |
-| W1.1 | Local mission fixture, strict typed records and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; reproducible macOS and Linux bootstrap and trusted-fixture tests; no remote effects |
-| W1.2 | SQLite lifecycle, evidence persistence, reservations and reconciliation | Replay crash points, reject stale attempts, cancellation with in-flight effects, restore integrity, macOS sleep/VM interruption, local filesystem recovery and finite termination |
-| W1.3 | Read-only source collector and one bounded model adapter | Actual bounded invocation on each claimed isolated profile, provenance and access rules, no unauthorized routes/secrets, conservative bounded exposure, malformed output rejection |
-| W2.1 | Local isolated experiment execution | Frozen protocol, controls, environment and observation identity; independently qualify resource limits on each claimed experiment profile; reject forged success and protected evaluator modifications |
+| W1.1 | Local mission fixture, Pydantic boundary records, uv bootstrap and CLI | Reject unknown fields, missing constraints, conflicting grants and empty completion criteria; reproducible macOS and Linux bootstrap and trusted-fixture tests; no remote effects |
+| W1.2 | SQLite lifecycle, evidence persistence, reservations and reconciliation using the selected runtime | Replay crash points, reject stale attempts, cancellation with in-flight effects, restore integrity, macOS sleep/VM interruption, local filesystem recovery and finite termination |
+| W1.3 | Read-only source collector and one bounded Pydantic AI reasoning adapter | Actual bounded invocation on each claimed isolated profile, provenance and access rules, no unauthorized routes/secrets, conservative bounded exposure, malformed output rejection |
+| W2.1 | Local isolated experiment execution and bounded Codex adapter for generated prototypes | Frozen protocol, controls, environment and observation identity; independently qualify resource limits on each claimed experiment profile; reject forged success and protected evaluator modifications |
 | W2.2 | Claim/decision dependency graph and independent challenge | Material contradiction reopens affected decision and blocks stale export; reviewer cannot self-certify; useful independent questions continue |
 | W3.1 | Package manifest, coverage map, roadmap and export | Complete traceable local design, nonempty real acceptance strategy, incomplete package clearly labeled, no unauthorized publishing |
 | W3.2 | Pinned Rockforge adapter and end-to-end local mission | Validate exact v1 keys and paths against a local fixture; incremental and full requirement criteria distinguished; explicit registration prerequisites; separate independent review |
@@ -42,10 +42,45 @@ selection; it does not replace the ledger's recovery tests. Build additional
 source connectors, providers, parallelism and workflow infrastructure only
 for observed bottlenecks.
 
+### Bounded DBOS selection spike (before final W1.2 runtime selection)
+
+Within W1.1/W1.2 bootstrap, use a small disposable, synthetic research mission
+and compare the original SQLite controller loop with embedded DBOS and local
+SQLite. Start from the same minimal domain transition functions and protected
+test fixture, with fake model/experiment endpoints. Do not build two complete
+runtimes, provision a hosted service or delay unrelated bootstrap work.
+
+- Test process death before launch, after a fake external effect but before
+  checkpoint, after domain commit but before workflow checkpoint, and after
+  cancellation or generation change. Reconcile by stable identity before
+  any retry; assert no duplicate accepted result or unaccounted effect.
+- Test stale cached result, ambiguous model usage, bounded reservation and
+  retry, late completion, cancellation, VM/network interruption and
+  startup/restore fencing. A restarted workflow must not bypass current
+  authorization, replenish spent budget or lose unresolved obligations.
+- Verify native macOS and Linux bootstrap, host-local SQLite support without
+  external infrastructure, durable recovery, coherent snapshot/restore of
+  domain/runtime state and artifacts, redacted checkpoint payloads, and
+  version-compatible recovery across a small code change.
+- Exercise a typed Pydantic AI proposal with a deterministic test model and,
+  if DBOS is selected, the pinned native integration; prove custom tools
+  cannot dispatch outside the controller or retry ambiguous effects blindly.
+  Actual bounded provider/harness invocation and isolation remain W1.3/W2.1
+  evidence, not conclusions from mocked endpoints.
+
+Record versions, exact commands, failures, remaining integration code,
+dependencies, resource overhead and operational complexity against the same
+invariants. Adopt DBOS only after independent review of a passing comparison
+that shows a meaningful net reduction in implementation/maintenance burden
+without weakening correctness, portability or cost/authority enforcement.
+If it fails, document the disposition and continue W1.2 with the existing
+SQLite approach. Keep the domain contracts and acceptance gates identical;
+no permanent dual execution path is required. Rockforge may reuse the fixture
+or findings but must qualify its own integration.
+
 ### Cross-platform bootstrap and qualification
 
-Use a pinned Python toolchain and dependency lock (uv is the initial
-candidate) with the same bootstrap, CLI and test entry points on macOS and
+Use a pinned Python toolchain and uv dependency lock with the same bootstrap, CLI and test entry points on macOS and
 Linux. Document installation of Git and Podman, and explicit provisioning
 of the restricted Podman Machine VM on macOS; a default VM or an installed
 CLI alone is not an isolation test. Support Apple Silicon natively; qualify

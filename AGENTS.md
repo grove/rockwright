@@ -7,6 +7,11 @@ implementation plan](docs/implementation-plan.md) before proposing changes.
 - Follow the delivery order; implement the next small runnable behavior and
   its failure tests. Do not introduce frameworks, services or roles for
   anticipated scale.
+- Use Python, uv, Pydantic, Pydantic AI for reasoning and Codex for generated
+  prototypes. Keep standard SQLite and local artifacts. DBOS is conditional
+  on the comparative spike; retain domain-owned state and the SQLite fallback.
+  Do not add deferred frameworks, a shared runtime package or a second
+  scheduler. Keep adapters narrow and independently qualify real effects.
 - Keep the native controller portable across macOS and Linux. Use the same
   trusted-fixture entry points; real agent-generated code runs only in a
   qualified isolated Linux worker profile. Do not weaken isolation to make
