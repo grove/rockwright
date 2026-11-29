@@ -4,12 +4,20 @@ Rockwright is a research/design laboratory, not a general agent platform.
 Read [DESIGN.md](DESIGN.md), [the handoff](docs/handoff.md) and [the
 implementation plan](docs/implementation-plan.md) before proposing changes.
 
+**Simplicity is a design constraint.** Eliminate unnecessary work first, then
+simplify, reuse, and use direct code before adding agent orchestration. Prefer
+the smallest solution that satisfies the current requirements. Add complexity
+only for a concrete obligation or demonstrated limitation; compare against
+no change and count lifetime implementation, verification, operation and upkeep.
+Remove obsolete code, rules and abstractions within authority. Never weaken
+correctness, security, independent verification or mandatory guarantees.
+
 - Follow the delivery order; implement the next small runnable behavior and
   its failure tests. Do not introduce frameworks, services or roles for
   anticipated scale.
 - Use Python, uv, Pydantic, Pydantic AI for reasoning and Codex for generated
-  prototypes. Keep standard SQLite and local artifacts. DBOS is conditional
-  on the comparative spike; retain domain-owned state and the SQLite fallback.
+  prototypes. Start with standard SQLite and local artifacts. Consider DBOS only
+  for a demonstrated durability or maintenance gap and a passing comparison.
   Do not add deferred frameworks, a shared runtime package or a second
   scheduler. Keep adapters narrow and independently qualify real effects.
 - Keep the native controller portable across macOS and Linux. Use the same
