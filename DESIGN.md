@@ -219,6 +219,29 @@ reopen affected downstream work. Research and design can proceed concurrently
 in later releases only when they do not depend on the same unresolved premise.
 Do not freeze architecture prematurely merely to make planning easier.
 
+Decompose research around decision-critical uncertainties, not source lists,
+technology names or an arbitrary sequence of research phases. Each proposed
+question identifies the decision or mandatory obligation it could change,
+what evidence could discriminate among alternatives, and a bounded stop rule.
+Justify each prerequisite by the observation, claim or decision the next unit
+needs and the uncertainty or invariant it resolves. Independent challenge
+checks for missing prerequisites, unnecessary sequencing and questions that
+split inseparable assumptions. Distinguish semantic dependencies from safety,
+access, shared experiment resources and other execution restrictions; removing
+a false dependency does not authorize concurrent dispatch. A serial controller
+can select another ready question while one awaits evidence. Eliminate or
+combine redundant investigations when supported, retaining mandatory evidence
+obligations and the reason for the plan change.
+
+Keep the bounded investigation loop inside each question; the revisioned
+question/claim/decision graph determines which work is useful and ready.
+Experiments and independent findings can change that graph: a refuted premise
+may eliminate an alternative, or a shared observation may resolve multiple
+questions. Apply changes through the existing controller and evidence records,
+with independent challenge for material consequences. Feedback creates new
+revisions, not circular readiness dependencies or another scheduler. Start with
+the existing single-worker scope; do not build a general graph engine.
+
 ### Logical roles
 
 | Role | Responsibility |
@@ -281,8 +304,25 @@ invalidate a mandatory obligation.
 Record selection criteria and alternatives before decisive experiments;
 changes require rationale, history and a fresh evaluation against affected
 criteria. Do not silently change thresholds, discard contradictory data,
-or promote a claim by re-running until a pass occurs. Unresolved material
-contradictions block the dependent decision and package qualification.
+or promote a claim by re-running until a pass occurs.
+
+Distinguish experiment validity from the direction of its result. Under the
+registered protocol and independent assessment, valid evidence may support or
+refute a hypothesis, or remain inconclusive. Refutation is useful research:
+retain it and reconsider the affected alternatives and dependent decisions;
+do not retry to obtain a favorable result. Inconclusive evidence may justify a
+better discriminating experiment within the remaining allowance, or a recorded
+uncertainty. Invalid experiments (for example, failed controls, wrong input or
+untrusted observations) do not qualify the hypothesis; retain their diagnostics
+and repair the method if justified. Missing inputs, infrastructure failure or
+exhausted resources remain explicit blockers or bounded recovery conditions,
+not scientific verdicts. Use the existing experiment, observation and finding
+records to convey these distinctions. The controller enforces registered
+validity/acceptance predicates and evidence identity; independent assurance
+assesses semantic interpretations, including the limits of negative results.
+
+Unresolved material contradictions block the dependent decision and package
+qualification.
 Independent assurance evaluates the original objective and evidence directly,
 not merely the author's summary. Semantic judgments remain fallible; the
 deterministic gate enforces identity, policy, required evidence, coverage and
@@ -304,6 +344,19 @@ even after cancellation. A resolved claim or decision can reopen when
 contradicted or stale; dependent decisions, reviews and exports are invalidated.
 The final record contract must make stale results, unresolved effects and
 invalidated package admission mechanically rejectable.
+
+Return a material finding to the affected question, claim or decision rather
+than restarting the entire investigation. The correction brief, assembled from
+existing records, names the reviewed revision, failed obligation or contradicted
+assumption, evidence and verdict, bounded scope, prior remedies and remaining
+allowance. Preserve unaffected accepted work and historical observations; reuse
+current evidence only under its registered identity and applicability. Invalidate
+and re-evaluate all affected transitive dependencies, including reviews, roadmap
+and package readiness, even when they span several questions. A wider correction
+requires justified replanning under the existing mandate and allowance. Repeated
+failures warrant diagnosis of the hypothesis, method, question decomposition or
+external prerequisite, not more identical retries or an automatic conclusion
+that the objective is infeasible.
 
 Prioritize work that could change a decision, retire a major risk, or unblock
 a mandatory obligation. Set finite per-question budgets and an overall
@@ -340,6 +393,18 @@ the proposed mission. Qualify the proposed design for its stated context,
 not all imaginable contexts. Export a separately marked nonpassing package
 when useful, without claiming readiness.
 
+Match additional assurance to decision consequences: affected obligations and
+interfaces, downstream rework, reversibility, critical uncertainties, evidence
+strength and external effects. A low-impact delegated preference may need only
+the registered evidence and ordinary review; foundational decisions and
+hard-to-reverse choices warrant stronger independent challenge, counterexamples
+or discriminating experiments as appropriate to the claim. Unknown impact or
+weak evidence escalates assurance; model confidence is not a substitute.
+Do not waive mandatory evidence or independent package review for any class of
+decision, or infer new authority from favorable evidence. Decisions outside
+scope remain proposals for separately authorized consideration. Use the existing
+claim, decision and finding records; no new scoring engine is required.
+
 Evaluate actual design quality and downstream delivery, not document count,
 source count, number of agents or time spent researching. Compare against
 a simpler baseline under comparable objectives, allowances and independent
@@ -356,6 +421,32 @@ maintenance, verification and opportunity cost; artifact accumulation and
 ordinary reuse alone are not compounding. Do not introduce a second research
 agenda that displaces the registered mission.
 
+Distinguish technical findings about the object of research from methodological
+findings about how to investigate, decompose or qualify future work. A diagnosed
+blind spot, effective discriminating experiment, or unnecessary investigation
+can yield a candidate methodological finding. Retain its evidence, conditions,
+proposed consequence for question selection or experimental method, applicability,
+limitations and invalidation trigger in existing claim and decision records.
+Independent assurance assesses material generalizations. At W5, assemble
+relevant supported findings into the research director's handoff and record
+whether subsequent plans apply them, find them inapplicable or justify an
+alternative. Stale, contradicted or unresolved findings cannot silently become
+rules. They cannot change product intent, mandatory evidence, or authority.
+Compare fresh cases with and without a retained finding under comparable
+conditions, including the cost of using and maintaining it. Improved research
+method transfer is not automatically evidence of compounding. Earlier gates
+retain useful evidence through their existing records; no separate learning
+service or early-gate prerequisite is introduced.
+
+These refinements adapt the distinction between task correction and planning
+feedback in *Loops and Graphs: how to stop babysitting agents and only approve
+the last step (full course)* (owner-supplied article excerpt; original author
+and publication URL not provided; excerpt links to the companion
+[Agent Layers course](https://agent-layers.vercel.app/)). The excerpt is
+practitioner guidance, not qualification evidence. Research can succeed by
+refuting a hypothesis; dependency and authority rules remain independent of
+model judgment. The linked course itself was not evaluated for this refinement.
+
 ## 7. Relationship to Rockforge
 
 The [handoff](docs/handoff.md) is a data and authority boundary, not an
@@ -365,6 +456,13 @@ can initiate authorized new research, but the incumbent project contract
 remains binding until an authorized revision is admitted. There is no
 automatic transfer of credentials, budgets, project state or deployment
 authority.
+
+Later authorized research may use evidence from successful as well as failed
+engineering delivery to challenge research methods and design assumptions.
+Keep this optional, revision-bound feedback within the existing file-based
+handoff and evidence boundary; it cannot revise the incumbent design or make
+either system depend on the other at runtime. See the handoff for scope and
+adoption rules.
 
 Eventually Rockwright could research and design improvements to itself and
 Rockforge, with Rockforge implementing qualified proposals. Neither a new
